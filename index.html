@@ -222,6 +222,7 @@ html.dark .switch .sun{display:none} html.dark .switch .moon{display:block}
 .rows{display:grid;grid-template-columns:auto 1fr;gap:0;font-size:14px;line-height:1.75}
 .rows .k,.rows .v{padding:8px 0;border-top:1px solid var(--divider)}
 .rows .k{color:var(--t3);font-weight:500;font-size:13px;line-height:1.75;padding:9px 16px 8px 0}
+.rows .k:first-child,.rows .k:first-child+.v{border-top:0;padding-top:0}
 .rows .v{color:var(--t1);min-width:0;overflow-wrap:anywhere}
 .rows .v.note{color:var(--t2)}
 /* 超长的收益、备注按换话题拆成几块，一块一行，圆点挂在左边 */
