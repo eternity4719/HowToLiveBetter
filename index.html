@@ -39,9 +39,9 @@
 :root{
   --bg:#ffffff; --bg-alt:#f6f6f7; --bg-soft:#f6f6f7; --bg-mute:#f1f1f2; --bg-elv:#ffffff;
   --divider:#e2e2e3; --gutter:#e2e2e3;
-  --t1:rgba(60,60,67,1); --t2:rgba(60,60,67,.78); --t3:rgba(60,60,67,.56);
+  --t1:rgba(60,60,67,1); --t2:rgba(60,60,67,.78); --t3:rgba(60,60,67,.72);
   --brand-1:#3451b2; --brand-2:#3a5ccc; --brand-3:#5672cd; --brand-soft:rgba(100,108,255,.14);
-  --green-1:#18794e; --green-soft:rgba(16,185,129,.14);
+  --green-1:#16744b; --green-soft:rgba(16,185,129,.14);
   --yellow-1:#915930; --yellow-soft:rgba(234,179,8,.14);
   --red-1:#b8272c; --red-soft:rgba(244,63,94,.14);
   --gray-1:#565a5f; --gray-soft:rgba(142,150,170,.14);
@@ -55,7 +55,7 @@
 html.dark{
   --bg:#1b1b1f; --bg-alt:#161618; --bg-soft:#202127; --bg-mute:#2b2b2f; --bg-elv:#202127;
   --divider:#2e2e32; --gutter:#000000;
-  --t1:rgba(255,255,245,.86); --t2:rgba(235,235,245,.6); --t3:rgba(235,235,245,.38);
+  --t1:rgba(255,255,245,.86); --t2:rgba(235,235,245,.6); --t3:rgba(235,235,245,.52);
   --brand-1:#a8b1ff; --brand-2:#5c73e7; --brand-3:#3e63dd; --brand-soft:rgba(100,108,255,.16);
   --green-1:#3dd68c; --green-soft:rgba(16,185,129,.16);
   --yellow-1:#f9b44e; --yellow-soft:rgba(234,179,8,.16);
@@ -200,7 +200,7 @@ html.dark .switch .sun{display:none} html.dark .switch .moon{display:block}
 .card{background:var(--bg-soft);border:1px solid var(--divider);border-radius:12px;padding:22px 24px 18px;margin-bottom:16px;transition:background .25s;content-visibility:auto;contain-intrinsic-size:300px;contain-intrinsic-size:auto 300px}
 .card-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
 .card-h h3{margin:0;font-size:18px;line-height:28px;font-weight:600;letter-spacing:-.01em;flex:1;min-width:0;overflow-wrap:anywhere}
-.card-h .idx{color:var(--t3);font-size:14px;line-height:28px;font-variant-numeric:tabular-nums;min-width:22px}
+.card-h .idx{flex:none;min-width:26px;height:26px;margin-top:1px;padding:0 6px;border-radius:7px;background:var(--gray-soft);color:var(--t2);font-size:13px;font-weight:600;line-height:26px;text-align:center;font-variant-numeric:tabular-nums}
 .card-h .anchor{opacity:0;color:var(--brand-1);font-size:16px;line-height:28px;font-weight:500;transition:opacity .2s}
 .card:hover .anchor,.anchor:focus-visible{opacity:1}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
@@ -321,7 +321,7 @@ abbr.term:hover{border-bottom-color:var(--brand-1);color:var(--brand-1)}
   .doc-head h1{font-size:26px;line-height:34px}
   .card{padding:18px 16px 14px;border-radius:10px}
   .card-h h3{font-size:16px;line-height:24px}
-  .card-h .idx{line-height:24px}
+  .card-h .idx{min-width:22px;height:22px;line-height:22px;font-size:12px}
   .human{padding:9px 12px;font-size:14px;margin-bottom:12px}
   .rows{grid-template-columns:1fr;gap:0}
   .rows .k{padding:8px 0 2px}
@@ -1034,6 +1034,7 @@ addEventListener('resize', () => { POP.hidden = true; });
 
 const COST_W = { money:{'0':0,'少':1,'多':2}, time:{'少':0,'中':1,'多':2}, will:{'否':0,'些':1,'是':2} };
 const LENS_LABEL = {'死亡率':'换寿命','金钱':'换钱','时间':'换时间精力','自由':'换人身自由'};
+const LEVEL_RULE = {'死亡率':'死亡或发病风险降两成以上算大，降一到两成算中，不到一成或只有替代指标算小','金钱':'万元级算大，几百到几千元算中，几十元算小','时间':'每天省下小时级算大，每周省下小时级算中，一次性的算小','自由':'避开刑事责任算大，避开拘留或行政处罚算中，避开民事纠纷算小'};
 /* ---------- 构建 DOM ---------- */
 // 成本标签里的「人群=」：逗号是或，加号是且；没写的条目人人适用。值表改了要同步 sync-stats.mjs 的 WHO
 const WHO_LABEL = {'怀孕':'怀孕或备孕','婴幼儿':'家有 3 岁以下孩子','孩子':'家有 3 到 18 岁孩子','老人':'家有老人','35岁':'35 岁以上','60岁':'60 岁以上','女性':'女性'};
@@ -1127,6 +1128,7 @@ function build(sections){
         badges.appendChild(t); }
       add(e.grade, `证据 ${e.grade} 级`);
       if (e.lens) add('plain', LENS_LABEL[e.lens] || e.lens);
+      if (e.level) { add('plain', '收益' + e.level); if (LEVEL_RULE[e.lens]) badges.lastChild.title = '收益量级按收益栏的数字套阈值：' + LEVEL_RULE[e.lens] + '。只在同一口径内可比'; }
       for (const d of ['money','time','will']) if (e[d]) add('plain', LABEL[d][e[d]] || e[d]);
       if (e.who.length) add('plain', '适用：' + e.who.map(g => g.map(v => WHO_LABEL[v] || v).join('且').replace(/且(\d)/g, '且 $1')).join('、'));
       if (e.dispute) add('danger', '争议');
