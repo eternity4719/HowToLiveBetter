@@ -110,7 +110,7 @@ const readme = `# 人生决策 skill（${NAME}）
 - 仓库：${REPO}
 - 在线检索页：${SITE}
 
-正文（\`references/\` 下的文字）用 CC BY 4.0 发布，转载、改编要署名并附许可证链接 https://creativecommons.org/licenses/by/4.0/ 。SKILL.md 用 MIT 许可。
+正文（\`references/\` 下的文字）用 CC BY 4.0 发布，转载、改编要署名（「高性价比人生指南」，作者刘宇航）并附许可证链接 https://creativecommons.org/licenses/by/4.0/ 。SKILL.md 用 MIT 许可。
 `;
 
 // ---------- 打包 ----------

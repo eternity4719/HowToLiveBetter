@@ -320,7 +320,7 @@ A 级只说明「有具体数字、出处可核」，不说明这个数字一定
 
 正文用 [CC BY 4.0](LICENSE) 发布，范围是 book/、docs/ 和本 README 的文字。你可以转载、改编、商用，不用来问作者，但要做到三件事：
 
-- 写明出处：「高性价比人生指南」，附上仓库链接 https://github.com/eternity4719/HowToLiveBetter 。
+- 写明出处：「高性价比人生指南」，作者刘宇航，附上仓库链接 https://github.com/eternity4719/HowToLiveBetter 。网站、App、小程序在关于页或页脚写一次就行，不用每页都写。
 - 附上许可证链接 https://creativecommons.org/licenses/by/4.0/ 。
 - 改过内容的要写明改过。书里的法条、补贴标准和截止日期经常更新，建议同时写上你同步的是哪一天的版本。
 
