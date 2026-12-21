@@ -93,6 +93,7 @@ const readme = `# 人生决策 skill（${NAME}）
 
 - Claude Code：\`~/.claude/skills/\`
 - Codex：\`~/.agents/skills/\`
+- DeepSeek Harness：\`~/.agents/skills/\` 或 \`~/.dsh/skills/\`
 - 其他支持 SKILL.md 的助手：放进它的 skill 目录，或者直接让它读这份 SKILL.md。
 
 装好以后直接问「朋友让我替他担保，签不签」「每天通勤两小时值不值」就会触发。

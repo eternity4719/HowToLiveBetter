@@ -4,7 +4,7 @@
 
 它做的事只有一件：**先把相关条目从正文里查出来，再照书的算账方式排序回答**，每条注明出自第几节第几条。查不到就说查不到，不凭记忆编数字。
 
-规则全在 [SKILL.md](SKILL.md) 里，两个工具共用同一个文件，不维护两份。
+规则全在 [SKILL.md](SKILL.md) 里，几个工具共用同一个文件，不维护多份。
 
 ## 装到 Claude Code
 
@@ -31,6 +31,18 @@ mkdir -p ~/.agents/skills/life-decision-guide && curl -fsSL -o ~/.agents/skills/
 之后直接问问题就会按描述自动触发，也可以输入 `$life-decision-guide` 显式调用。注意是 `$` 不是 `/`，新版 Codex 输入 `/life-decision-guide` 会报 `Unrecognized command`。没出现就重启一次 Codex。
 
 旧版 Codex 还没有 skill，只能用自定义提示词：把文件放到 `~/.codex/prompts/life-decision-guide.md`，再用 `/life-decision-guide` 调用。Codex 已宣布弃用这套写法（[openai/codex#10848](https://github.com/openai/codex/issues/10848)），新版用上面的 skill 装法。
+
+## 装到 DeepSeek Harness
+
+在本仓库里开 DeepSeek Harness（`dsh`），不用装——它会读仓库根下的 `.agents/skills/`，那里已经指向这份规则。
+
+想在任何目录下都能用，装法和上面的 Codex 一样，放进 `~/.agents/skills`。已经给 Codex 装过的，DeepSeek Harness 直接就能用，不用再装一份。只想给 DeepSeek Harness 用的，也可以放 `~/.dsh/skills`：
+
+```bash
+mkdir -p ~/.dsh/skills/life-decision-guide && curl -fsSL -o ~/.dsh/skills/life-decision-guide/SKILL.md "https://raw.githubusercontent.com/eternity4719/HowToLiveBetter/main/skills/life-decision-guide/SKILL.md"
+```
+
+之后直接问问题就会按描述自动触发。两个目录里都有时，`~/.dsh/skills` 那份优先。
 
 ## 正文从哪来
 
